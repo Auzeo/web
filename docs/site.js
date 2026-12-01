@@ -331,7 +331,7 @@ const snd=(()=>{
   function fadeOut(g,srcs){return (fd=.6)=>{const t=T();g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),t);g.gain.exponentialRampToValueAtTime(.0001,t+fd);srcs.forEach(s=>s.stop(t+fd+.1))}}
   function every(fn,min,max,first=null){let alive=true,id;const ctx=bedCtx;const go=()=>{if(!alive)return;const pv=bedCtx;bedCtx=ctx;try{fn()}finally{bedCtx=pv};id=setTimeout(go,R(min,max))};id=setTimeout(go,first??R(0,min));return ()=>{alive=false;clearTimeout(id)}}
 
-  // The All Block's own sound set, baked from sfx.py, so this pack is byte-for-byte what both apps play
+  // Wick Block's own sound set, baked from sfx.py, so this pack is byte-for-byte what both apps play
   // The sound set loads from sfx/app-sfx.js the first time sound is switched on
   const app={bufs:{},last:-1,
     load(){if(!window.APP_SFX){const sc=document.createElement('script');sc.src='sfx/app-sfx.js';sc.onload=()=>app.load();document.head.appendChild(sc);return}Object.entries(window.APP_SFX).forEach(async([k,u])=>{try{const b=await (await fetch(u)).arrayBuffer();app.bufs[k]=await ac.decodeAudioData(b)}catch(_){}})},
